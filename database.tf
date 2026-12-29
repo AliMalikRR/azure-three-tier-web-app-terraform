@@ -1,7 +1,7 @@
 resource "azurerm_mssql_server" "main" {
-  name                          = "sql-threetier-ali003" # new name, old ones are stuck as stubs
+  name                          = "sql-threetier-ali004" # fresh name, older ones may be stubs
   resource_group_name           = azurerm_resource_group.rg_data.name
-  location                      = "northeurope" # East US and UK South are restricted on this subscription
+  location                      = "francecentral" # confirmed Available for this subscription
   version                       = "12.0"
   administrator_login           = "sqladmin"
   administrator_login_password  = random_password.sql.result
