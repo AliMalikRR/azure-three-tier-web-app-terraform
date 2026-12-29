@@ -1,7 +1,7 @@
 resource "azurerm_mssql_server" "main" {
-  name                          = "sql-threetier-ali001"
+  name                          = "sql-threetier-ali002" # new name, the old one is stuck in East US
   resource_group_name           = azurerm_resource_group.rg_data.name
-  location                      = "uksouth"
+  location                      = "uksouth" # East US is blocked for SQL on this subscription
   version                       = "12.0"
   administrator_login           = "sqladmin"
   administrator_login_password  = random_password.sql.result
