@@ -27,8 +27,16 @@ env:
 jobs:
   plan:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check alert email secret is set
+        run: |
+          if [ -z "$TF_VAR_alert_email" ]; then
+            echo "ALERT_EMAIL secret is missing or empty"
+            exit 1
+          fi
 
       - uses: hashicorp/setup-terraform@v3
 
@@ -42,7 +50,7 @@ jobs:
         run: terraform validate
 
       - name: Terraform plan
-        run: terraform plan
+        run: terraform plan -input=false
 
   apply:
     needs: plan
@@ -57,4 +65,4 @@ jobs:
         run: terraform init
 
       - name: Terraform apply
-        run: terraform apply -auto-approve
+        run: terraform apply -auto-approve -input=false
