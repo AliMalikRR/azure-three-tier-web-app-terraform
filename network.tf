@@ -37,18 +37,6 @@ resource "azurerm_network_security_group" "nsg_web" {
     source_address_prefix      = "Internet"
     destination_address_prefix = "10.0.1.0/24"
   }
-
-  security_rule {
-    name                       = "allow-ssh-from-home"
-    priority                   = 110
-    direction                  = "Inbound"
-    access                     = "Allow"
-    protocol                   = "Tcp"
-    source_port_range          = "*"
-    destination_port_range     = "22"
-    source_address_prefix      = var.my_ip
-    destination_address_prefix = "*"
-  }
 }
 
 resource "azurerm_network_security_group" "nsg_endpoints" {
