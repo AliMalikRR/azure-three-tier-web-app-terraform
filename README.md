@@ -12,7 +12,7 @@ A load-balanced web app on Azure with a private SQL database, built entirely wit
 
 ## Architecture
 
-![Architecture diagram](docs/images/architecture.png)
+<img width="1996" height="1321" alt="architecture" src="https://github.com/user-attachments/assets/2e7722d8-dc62-4801-83e3-e778682c682c" />
 
 ## What gets built
 
